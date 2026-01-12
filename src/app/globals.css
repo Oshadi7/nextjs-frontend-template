@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* ------------------------------
+   CSS VARIABLES (THEME SYSTEM)
+-------------------------------- */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Glass values */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: 16px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ------------------------------
+   DARK MODE VARIABLES
+-------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+
+    --glass-bg: rgba(180, 180, 180, 0.121);
+    --glass-border: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ------------------------------
+   BASE STYLES
+-------------------------------- */
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #05170a,
+    #010904,
+    #0b1f13
+  );
+  color: var(--foreground);
+  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+}
+
+/* ------------------------------
+   GLASSMORPHISM UTILITY
+-------------------------------- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Optional: glass hover enhancement */
+.glass-hover:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
